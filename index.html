@@ -501,6 +501,19 @@
             toast.className = "show";
             setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
         }
+        // انتخاب تمام دکمه‌های پیشنهادی
+const promptButtons = document.querySelectorAll('.prompt-btn');
+
+// اضافه کردن قابلیت کلیک به هر دکمه
+promptButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const promptText = button.innerText; // متن داخل دکمه را می‌گیرد
+        userInput.value = promptText;      // متن را در کادر تایپ می‌ریزد
+        sendMessage();                      // تابع ارسال را اجرا می‌کند
+    });
+});
+
+
     </script>
 
 </body>
